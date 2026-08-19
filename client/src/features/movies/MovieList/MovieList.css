@@ -36,7 +36,7 @@
   top: -20px; left: -20px; right: -20px; bottom: -20px;
   background-size: cover;
   background-position: center;
-  filter: blur(25px) brightness(0.25);
+  filter: blur(15px) brightness(0.4);
   z-index: 1;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .card-img-wrapper {
-  height: 300px;
+  height: 220px;
   width: 100%;
   overflow: hidden;
 }
@@ -214,39 +214,61 @@
 @media (max-width: 768px) {
   .hero-section {
     margin-bottom: 1.5rem;
+    background: transparent;
+  }
+  .hero-backdrop {
+    display: none; /* Remove the blurred background entirely on mobile */
   }
   .hero-slide {
     height: auto;
-    padding: 1.25rem 0;
+    padding: 0;
+  }
+  .hero-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+    gap: 0;
+    padding: 0;
+    height: 250px; /* Reduced vertical height */
+    width: 100%;
+  }
+  .hero-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+    z-index: 1;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero-info {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 1rem 1.5rem;
+    background: linear-gradient(to top, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.8) 40%, transparent 100%);
+    width: 100%;
+    margin-top: auto;
   }
   .hero-info h2 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     margin-bottom: 0.25rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
   }
   .hero-meta {
     font-size: 0.9rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
   }
   .hero-desc {
-    display: none;
+    display: none !important;
   }
   .d-none-mobile {
     display: none;
-  }
-  .hero-content {
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 0.75rem;
-    padding: 0 1rem;
-  }
-  .hero-poster {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    object-position: center 15%;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-    border-radius: 8px;
   }
 }
 

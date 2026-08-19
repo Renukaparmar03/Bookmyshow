@@ -69,34 +69,77 @@
   margin-top: auto;
 }
 
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 101;
+}
+
 /* Mobile responsive adjustments */
 @media (max-width: 600px) {
   .main-header {
     padding: 0.5rem 0;
   }
+  
   .main-header-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.5rem;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    position: relative;
+  }
+  
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .main-nav {
-    flex-wrap: wrap;
-    justify-content: center;
+    display: none; /* hidden by default on mobile */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     width: 100%;
-    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  
+  .main-nav.mobile-open {
+    display: flex;
+    animation: slideDown 0.2s ease-out forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   
   .main-logo h2 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
   
   .user-greeting {
-    font-size: 0.85rem;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
   }
   
   .logout-btn, .nav-btn, .login-btn {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.85rem;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    justify-content: center;
   }
 }
