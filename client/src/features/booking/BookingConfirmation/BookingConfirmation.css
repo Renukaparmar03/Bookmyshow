@@ -1,0 +1,117 @@
+.booking-confirmation-container {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.success-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.success-header h2 {
+  color: var(--text-main);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.success-header p {
+  color: var(--text-muted);
+}
+
+.ticket-card {
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.ticket-card::before, .ticket-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  background-color: var(--bg-darker);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-card::before {
+  left: -15px;
+}
+
+.ticket-card::after {
+  right: -15px;
+}
+
+.ticket-header {
+  background: rgba(99, 102, 241, 0.2);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  border-bottom: 2px dashed rgba(255,255,255,0.1);
+}
+
+.ticket-body {
+  padding: 2rem;
+}
+
+.ticket-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--primary);
+}
+
+.info-item small {
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.info-item p {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.ticket-seats, .ticket-total {
+  margin-bottom: 1.5rem;
+}
+
+.ticket-seats small, .ticket-total small {
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ticket-seats p, .ticket-total p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.ticket-total p {
+  color: var(--success);
+  font-size: 1.5rem;
+}
+
+.ticket-footer {
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.2);
+  text-align: center;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
